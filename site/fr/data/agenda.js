@@ -409,7 +409,7 @@ window.AGENDA = [
     "reeks": "",
     "price": "€ 16",
     "tickets": "https://pierrot.io/wesp-vzw/echo-en-waar-de-ster-bleef-stille-staan",
-    "volzet": false,
+    "volzet": true,
     "info": "",
     "sub": "Double concert : trois générations de folk et un conte de Noël",
     "origin": "",

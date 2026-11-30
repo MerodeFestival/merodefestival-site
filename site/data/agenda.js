@@ -400,7 +400,7 @@ window.AGENDA = [
     "reeks": "",
     "price": "€ 16",
     "tickets": "https://pierrot.io/wesp-vzw/echo-en-waar-de-ster-bleef-stille-staan",
-    "volzet": false,
+    "volzet": true,
     "info": "",
     "sub": "Dubbelconcert: drie generaties folk en een kerstvertelling",
     "origin": "",
