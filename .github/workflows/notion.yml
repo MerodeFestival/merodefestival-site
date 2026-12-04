@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}   # leeg = niet publiceren
-      WESPDATA_URL: https://wesp-data.smetsjochen.workers.dev   # inhoud uit WESP-data (sinds 4/12/2026, niet meer uit Notion)
+      WESPDATA_URL: https://data.merodefestival.be   # inhoud uit WESP-data (sinds 4/12/2026, niet meer uit Notion)
       WESPDATA_SLEUTEL: ${{ secrets.WESPDATA_SLEUTEL }}           # om ontbrekende tekstsleutels aan te vullen
     steps:
       - uses: actions/checkout@v4
