@@ -5,16 +5,18 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verwerkFoto } from "./foto.mjs";
-import { VELDEN, VERTAALD, KOLOM, LANGE_TEKST, blokkenNaarMd } from "./talen.mjs";
+import { VELDEN, VERTAALD, KOLOM, LANGE_TEKST, blokkenNaarMd, mdNaarBlokken } from "./talen.mjs";
 
 const TOKEN = process.env.NOTION_TOKEN;
+// Staat WESPDATA_URL ingesteld (bv. https://wesp-data.smetsjochen.workers.dev), dan komt de agenda uit WESP-data i.p.v. Notion.
+const WESPDATA = (process.env.WESPDATA_URL || "").replace(/\/$/, "");
 const AGENDA_DB = process.env.AGENDA_DB;
 const PRODUCTIES_DB = process.env.PRODUCTIES_DB;
 // Beeldbank: standaard de database “Beeldbank (website)”; overschrijfbaar met BEELDBANK_DB.
 const BEELDBANK_DB = process.env.BEELDBANK_DB || "4194280648e841659ebdef6307358815";
 // Teksten: standaard de database “Teksten (website)”; overschrijfbaar met TEKSTEN_DB.
 const TEKSTEN_DB = process.env.TEKSTEN_DB || "57e78e458ed5461f8166cafdb391d7af";
-if (!TOKEN || !AGENDA_DB || !PRODUCTIES_DB) {
+if (!WESPDATA && (!TOKEN || !AGENDA_DB || !PRODUCTIES_DB)) {
   console.error("NOTION_TOKEN, AGENDA_DB en PRODUCTIES_DB moeten ingesteld zijn.");
   process.exit(1);
 }
@@ -212,9 +214,85 @@ const enkelAndereSite = p => {
   return s.length > 0 && s.every(x => ANDERE_SITES.includes(x));
 };
 
+// Agenda uit WESP-data (zelfde vorm als uit Notion). Vertalingen gaan als bron mee naar vertaal.mjs (id "wd:<nr>").
+const WD_VELD = { sub: "ondertitel", text: "beschrijving", time: "uur", duur: "duur", price: "prijs", cta: "knoptekst" };
+async function agendaUitWespData() {
+  const res = await fetch(WESPDATA + "/pub/agenda");
+  if (!res.ok) throw new Error(`WESP-data ${res.status}`);
+  const links = t => String(t || "").split(/\s+/).filter(x => /^https?:\/\//.test(x));
+  const uit = [];
+  for (const r of await res.json()) {
+    if (r.websites.length && r.websites.every(x => ANDERE_SITES.includes(x))) continue;
+    const e = {
+      start: r.datum.slice(0, 10), end: r.einddatum ? r.einddatum.slice(0, 10) : undefined, time: r.uur || "",
+      village: r.dorp || "", place: r.locatie || "", artist: r.titel,
+      kind: (r.soort === "Kerkconcert" && !r.reeks_label) ? "Merodefestival kerkconcert" : [r.soort, r.reeks_label].filter(Boolean).join(", "),
+      sites: r.websites, reeks: r.reeks_label || "", price: r.prijs || "", tickets: r.ticketlink || "", cta: r.knoptekst || undefined,
+      volzet: r.volzet, capaciteit: r.capaciteit ?? undefined, info: r.meer_info || "", sub: r.ondertitel || "", origin: r.herkomst || "",
+      text: r.beschrijving || "", adres: r.adres || "", duur: r.duur || "", lang: mdNaarBlokken(r.lange_tekst),
+      videos: links(r.videos), spotify: links(r.spotify), webadres: r.webadres || "",
+      foto: r.foto ? (BEELDBANK_URL.test(r.foto) ? r.foto : await haalFoto(r.foto, "wd" + r.id)) : "",
+      _id: "wd" + r.id,   // voor de koppeling met de beeldbank
+    };
+    e._extra = [];   // extra foto's (veld Extra foto's), komen vóór die uit de beeldbank
+    for (const [i, f] of String(r.fotos || "").split(/\n+/).map(x => x.trim()).filter(Boolean).entries()) { const x = await wdFoto(f, `wd${r.id}-${i + 1}`); if (x) e._extra.push(x); }
+    uit.push(e);
+    const v = {}, vt = r.vertalingen || {};
+    for (const [veld, kolom] of Object.entries(VELDEN.agenda)) v[veld] = { kolom, nl: e[veld] || "", ...Object.fromEntries(VERTAALD.map(t => [t, vt[WD_VELD[veld]]?.[t] || ""])) };
+    v.lang = { kolom: LANGE_TEKST, nl: blokkenNaarMd(e.lang), ...Object.fromEntries(VERTAALD.map(t => [t, vt.lange_tekst?.[t] || ""])) };
+    bron.push({ db: "agenda", id: "wd:" + r.id, velden: v });
+  }
+  return uit;
+}
+
+// Producties, teksten en beeldbank uit WESP-data (zelfde vorm als uit Notion)
+async function wespData(naam) {
+  const res = await fetch(`${WESPDATA}/pub/${naam}`);
+  if (!res.ok) throw new Error(`WESP-data ${naam}: ${res.status}`);
+  return res.json();
+}
+const perRegel = t => String(t || "").split(/\n+/).map(l => l.trim()).filter(Boolean);
+const lijstMetTitel = t => perRegel(t).map(l => { const [url, ...rest] = l.split("|"); return { url: url.trim(), titel: rest.join("|").trim() }; })
+  .filter(x => /^https?:\/\//.test(x.url));
+async function wdFoto(url, sleutel) {
+  if (!url) return "";
+  if (/^data\/foto\//.test(url)) { used.add(url.slice("data/foto/".length)); return url; }   // al eerder gedownload, staat in de site
+  if (!/^https?:\/\//.test(url)) return url;   // pad in de site, bv. img/beeld/kerk.jpg
+  return BEELDBANK_URL.test(url) ? url : haalFoto(url, sleutel);
+}
+async function productiesUitWespData() {
+  const uit = [];
+  for (const r of await wespData("producties")) {
+    const p = {
+      slug: r.webadres || r.titel.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      soort: r.soort || "Podiumproductie", titel: r.titel, label: r.label || "", makers: r.makers || "", tekst: r.tekst || "", extra: r.extra || "",
+      waar: r.waar || "", vorm: r.vorm || "", speelduur: r.speelduur || "", periode: r.periode || "", data: perRegel(r.data),
+      bezetting: r.bezetting || "", techniek: r.techniek || "", geschikt: r.geschikt || "", prijs: r.prijs || "", contact: r.contact || "",
+      knop: r.knoptekst || "", knoplink: r.knoplink || "", uitsnede: r.uitsnede || "",
+      videos: lijstMetTitel(r.videos), spotify: links(r.spotify), soundcloud: links(r.soundcloud),
+      lang: mdNaarBlokken(r.lange_tekst, "rijk"),
+      foto: await wdFoto(r.foto, "wdp" + r.id),
+    };
+    p.fotos = [];
+    for (const [i, f] of perRegel(r.fotos).entries()) { const x = await wdFoto(f, `wdp${r.id}-${i + 1}`); if (x) p.fotos.push(x); }
+    p.verborgen = !!r.verborgen;
+    uit.push(p);
+    noteerBronWd("producties", "wdp:" + r.id, p, VELDEN.producties, p.lang);
+  }
+  return uit;
+}
+// Bron voor vertaal.mjs: zonder vertaalkolommen (vertalingen staan in vertalingen/cache.json)
+function noteerBronWd(db, id, x, velden, lang) {
+  const v = {};
+  for (const [veld, kolom] of Object.entries(velden)) v[veld] = { kolom, nl: (Array.isArray(x[veld]) ? x[veld].join("\n") : x[veld]) || "", en: "", fr: "" };
+  if (lang !== undefined) v.lang = { kolom: LANGE_TEKST, nl: blokkenNaarMd(lang), en: "", fr: "" };
+  bron.push({ db, id, velden: v });
+}
+const links = t => String(t || "").split(/\s+/).filter(x => /^https?:\/\//.test(x));
+
 // Agenda
-const agenda = [];
-for (const r of await queryAll(AGENDA_DB, [{ property: "Datum", direction: "ascending" }])) {
+const agenda = WESPDATA ? await agendaUitWespData() : [];
+if (!WESPDATA) for (const r of await queryAll(AGENDA_DB, [{ property: "Datum", direction: "ascending" }])) {
   const p = r.properties, d = p.Datum?.date;
   if (!d?.start || enkelAndereSite(p)) continue;
   agenda.push({
@@ -252,8 +330,8 @@ for (const r of await queryAll(AGENDA_DB, [{ property: "Datum", direction: "asce
 }
 
 // Producties (podiumproducties, installaties, playlists en concepten op maat)
-const producties = [];
-for (const r of await queryAll(PRODUCTIES_DB, [{ property: "Volgorde", direction: "ascending" }])) {
+const producties = WESPDATA ? await productiesUitWespData() : [];
+if (!WESPDATA) for (const r of await queryAll(PRODUCTIES_DB, [{ property: "Volgorde", direction: "ascending" }])) {
   const p = r.properties;
   const titel = text(p.Titel);
   const slug = text(p.Webadres) || titel.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -292,7 +370,12 @@ await write("producties", producties);
 
 // Vaste teksten van de site (kolommen Sleutel en Tekst). Wat leeg is, valt terug op de standaardtekst in de code.
 const teksten = {};
-for (const r of await queryAll(TEKSTEN_DB, [{ property: "Sleutel", direction: "ascending" }])) {
+if (WESPDATA) for (const r of await wespData("teksten")) {
+  if (r.site !== "merode") continue;
+  if (r.tekst && r.tekst.trim()) teksten[r.sleutel] = r.tekst;
+  bron.push({ db: "teksten", id: "wdt:" + r.sleutel, sleutel: r.sleutel, velden: { tekst: { kolom: "Tekst", nl: r.tekst || "", en: "", fr: "" } } });
+}
+if (!WESPDATA) for (const r of await queryAll(TEKSTEN_DB, [{ property: "Sleutel", direction: "ascending" }])) {
   const sleutel = text(r.properties.Sleutel).trim();
   const tekst = text(r.properties.Tekst);
   if (sleutel && tekst.trim()) teksten[sleutel] = tekst;
@@ -302,7 +385,18 @@ await write("teksten", teksten);
 
 // Beeldbank
 const beeldbank = [];
-for (const r of await queryAll(BEELDBANK_DB, [{ property: "Volgorde", direction: "ascending" }])) {
+if (WESPDATA) for (const r of await wespData("beeldbank")) {
+  const sites = r.websites ? r.websites.split(/,\s*/) : [];
+  if (sites.length && sites.every(x => ANDERE_SITES.includes(x))) continue;
+  const src = await wdFoto(r.src, "wdb" + r.id);
+  if (!src) continue;
+  beeldbank.push({
+    titel: r.titel || "", src, alt: r.alt || r.titel || "", fotograaf: r.fotograaf || "", jaar: r.jaar ?? null,
+    onderwerp: r.onderwerp || "", uitsnede: (r.uitsnede || "").toLowerCase(), gebruik: r.gebruik ? r.gebruik.split(/,\s*/) : [],
+    volgorde: r.volgorde ?? null, sites, concerten: r.concerten ? String(r.concerten).split(",").map(x => "wd" + x) : [],
+  });
+}
+if (!WESPDATA) for (const r of await queryAll(BEELDBANK_DB, [{ property: "Volgorde", direction: "ascending" }])) {
   const p = r.properties;
   if (p.Online?.checkbox !== true || enkelAndereSite(p)) continue;
   const src = (await foto(r, p.Foto, p.Fotolink)) || text(p["Lokaal bestand"]);

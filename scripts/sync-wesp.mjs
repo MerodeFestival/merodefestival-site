@@ -7,6 +7,29 @@ import { VERTAALD, KOLOM, VELDEN, wespVelden } from "./talen.mjs";
 
 const TOKEN = process.env.NOTION_TOKEN;
 const DB = process.env.WESP_DB || "7cfc3964403d4e0d924e82f1e5ffc78f";
+const WESPDATA = (process.env.WESPDATA_URL || "").replace(/\/$/, "");
+if (WESPDATA) {
+  // Uit WESP-data (vertalingen staan in vertalingen/cache.json, dus de bron heeft geen vertaalkolommen)
+  try {
+    const res = await fetch(WESPDATA + "/pub/overwesp");
+    if (!res.ok) throw new Error(`WESP-data ${res.status}`);
+    const rijen = [], bron = [];
+    for (const r of await res.json()) {
+      const x = { soort: r.soort || "", titel: (r.titel || "").trim(), label: (r.label || "").trim(), tekst: (r.tekst || "").trim(),
+        link: r.link || "", linktekst: (r.linktekst || "").trim(), foto: /^https:\/\/beeld\.merodefestival\.be\//.test(r.foto || "") ? r.foto : "" };
+      if (!x.soort || !x.titel) continue;
+      rijen.push(x);
+      const velden = {};
+      for (const veld of wespVelden(x.soort)) velden[veld] = { kolom: VELDEN.wesp[veld], nl: x[veld], en: "", fr: "" };
+      if (Object.keys(velden).length) bron.push({ db: "wesp", id: "wdw:" + r.id, velden });
+    }
+    await fs.writeFile(path.resolve("site/data/wesp.json"), JSON.stringify(rijen, null, 2) + "\n");
+    await fs.mkdir(path.resolve(".build"), { recursive: true });
+    await fs.writeFile(path.resolve(".build/notion-bron-wesp.json"), JSON.stringify(bron) + "\n");
+    console.log(`Over WESP: ${rijen.length} rijen uit WESP-data.`);
+  } catch (err) { console.warn("Over WESP niet bijgewerkt:", err.message); }
+  process.exit(0);
+}
 if (!TOKEN) { console.log("Geen NOTION_TOKEN: Over WESP niet bijgewerkt."); process.exit(0); }
 
 async function notion(pad, body, poging = 0) {

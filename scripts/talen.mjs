@@ -69,6 +69,7 @@ const htmlNaarMd = h => ontcijfer(String(h)
   .replace(/<[^>]+>/g, ""));
 
 const mdNaarHtml = t => escHtml(t)
+  .replace(/\\\*/g, "&#42;")   // \* = een gewoon sterretje (bv. Sun\*Sun\*Sun)
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, x, u) => `<a href="${u}">${x}</a>`)
   .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
   .replace(/\*([^*]+)\*/g, "<em>$1</em>");

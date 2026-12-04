@@ -5,6 +5,24 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
+// Met WESPDATA_URL + WESPDATA_SLEUTEL gaan de ontbrekende sleutels naar WESP-data (tabel webteksten) in plaats van Notion.
+const WESPDATA = (process.env.WESPDATA_URL || "").replace(/\/$/, "");
+if (WESPDATA) {
+  let cat;
+  try { cat = JSON.parse(await fs.readFile(path.resolve(".build/teksten-catalogus.json"), "utf8")); }
+  catch { console.log("Geen catalogus gevonden: niets aan te vullen."); process.exit(0); }
+  if (!process.env.WESPDATA_SLEUTEL) { console.log("Geen WESPDATA_SLEUTEL: teksten niet aangevuld."); process.exit(0); }
+  const res = await fetch(WESPDATA + "/pub/teksten/aanvullen", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer " + process.env.WESPDATA_SLEUTEL },
+    body: JSON.stringify({ site: "merode", teksten: cat.map(c => ({ sleutel: c.sleutel, standaard: c.standaard, pagina: c.pagina, uitleg: c.uitleg })) }),
+  });
+  if (!res.ok) { console.warn(`Teksten niet aangevuld in WESP-data: ${res.status}`); process.exit(0); }
+  const r = await res.json();
+  console.log(`Teksten in WESP-data: ${r.aangeboden} sleutels nagekeken, ${r.nieuw} nieuw toegevoegd.`);
+  process.exit(0);
+}
+
 const TOKEN = process.env.NOTION_TOKEN;
 const DB = process.env.TEKSTEN_DB || "57e78e458ed5461f8166cafdb391d7af";
 if (!TOKEN) { console.log("Geen NOTION_TOKEN: teksten niet aangevuld."); process.exit(0); }

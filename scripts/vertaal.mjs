@@ -169,6 +169,7 @@ const rich = t => (String(t).match(/[\s\S]{1,1900}/g) || []).slice(0, 100).map(x
 let bijgewerkt = 0;
 if (NOTION_TOKEN) {
   for (const p of bron) {
+    if (/^wd[a-z]?:/.test(String(p.id))) continue;   // komt uit WESP-data, niet uit Notion: daar zetten we (nog) niets terug
     const props = {}, nieuweStand = {};
     for (const [veld, v] of Object.entries(p.velden)) {
       if (!vertaalbaar(v.nl)) continue;
