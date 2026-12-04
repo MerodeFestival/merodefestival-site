@@ -104,7 +104,8 @@
 .wachtlijst .wl-nb input{margin-top:.2rem;accent-color:var(--s-oranje)}
 .logeren{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--s-papier-lijn)}
 .logeren-kaart{display:flex;gap:1rem;align-items:flex-start;text-decoration:none;color:inherit}
-.logeren-kaart img{flex:0 0 72px;width:72px;height:auto;background:#fff;padding:6px;border-radius:3px;box-sizing:border-box}
+.logeren-kaart img{flex:0 0 72px;width:72px;height:auto;background:#d9ccb6;padding:6px;border-radius:3px;box-sizing:border-box;filter:grayscale(.7) sepia(.35);opacity:.6;transition:opacity .3s,filter .3s}
+.logeren-kaart:hover img,.logeren-kaart:focus-visible img{filter:none;opacity:1}
 .logeren-kaart strong{display:block;margin-bottom:.2rem}
 .logeren-kaart span{font-size:.95rem;line-height:1.45}
 .logeren-link{display:block;margin-top:.4rem;font-family:var(--label);text-decoration:underline}
