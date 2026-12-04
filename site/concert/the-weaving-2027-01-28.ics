@@ -4,7 +4,7 @@ PRODID:-//Merodefestival//NL
 BEGIN:VEVENT
 UID:the-weaving-2027-01-28@merodefestival.be
 DTSTAMP:20270128T000000Z
-DTSTART;TZID=Europe/Brussels:20270128T200000
+DTSTART;TZID=Europe/Brussels:20270128T201500
 DURATION:PT2H
 SUMMARY:The Weaving
 LOCATION:Academiezaal \, Sint-Truiden

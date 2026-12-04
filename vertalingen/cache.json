@@ -67,6 +67,14 @@
   "en": "Rhagium Inquisitor came about through a residency I was able to do. | Andries Boone",
   "fr": "Rhagium Inquisitor est né d’une résidence que j’ai pu faire. | Andries Boone"
  },
+ "0906fd783a44ea9b": {
+  "en": "In the woods of Langdorp, close to Aarschot. Our partner, where musicians in residence also stay. Make it a musical weekend.",
+  "fr": "Dans les bois de Langdorp, tout près d’Aarschot. Notre partenaire, où logent aussi les musiciens en résidence. Faites-en un week-end musical."
+ },
+ "0927360a7c08eeae": {
+  "en": "Our regular partner for overnight stays, in the woods of Langdorp close to Aarschot. Musicians in residence stay there, like Laura and Bert in 2022, and concertgoers make it a musical weekend.",
+  "fr": "Notre partenaire attitré pour l’hébergement, dans les bois de Langdorp tout près d’Aarschot. Les musiciens en résidence y logent, comme Laura et Bert en 2022, et le public en fait un week-end musical."
+ },
  "0942d3dab3a79db0": {
   "en": "Méabh Ní Bheaglaoich, Owen Spafford and Cáit Ní Riain met in the West Kerry Gaeltacht — an Irish-speaking area where tradition is still part of daily life. Méabh is the daughter of the legendary Séamus Begley; Owen grew up in Leeds, where he learned the Sligo style of the late fiddler Des Hurley; Cáit comes from Upperchurch, Tipperary, where she grew up in the music pub Jim of the Mills.\n\nTheir second album, *Dlúth agus Inneach / Warp & Weft* (released February 2026), takes its title from the weaving process itself: warp and weft threads that together form a fabric. In just the same way, they weave three traditions — Kerry, Tipperary, Yorkshire — into one whole.",
   "fr": "Méabh Ní Bheaglaoich, Owen Spafford et Cáit Ní Riain se sont rencontrés dans la Gaeltacht du West Kerry — une région de langue irlandaise où la tradition se vit encore au quotidien. Méabh est la fille du légendaire Séamus Begley ; Owen a grandi à Leeds, où il a appris le style de Sligo auprès du regretté violoniste Des Hurley ; Cáit vient d’Upperchurch, dans le Tipperary, où elle a grandi dans le pub musical Jim of the Mills.\n\nLeur deuxième album, *Dlúth agus Inneach / Warp & Weft* (paru en février 2026), tire son titre du tissage lui-même : la chaîne et la trame qui forment ensemble une étoffe. C’est exactement ainsi qu’ils tissent trois traditions — Kerry, Tipperary, Yorkshire — en un seul ensemble."
@@ -984,6 +992,10 @@
   "en": "How our work fans out from the Merode",
   "fr": "Comment nos activités rayonnent depuis la Merode"
  },
+ "60828bab4e0868b9": {
+  "en": "Visit the De Meren website",
+  "fr": "Vers le site de De Meren"
+ },
  "60b753968dc3cffb": {
   "en": "Also in What's on",
   "fr": "Aussi à l'agenda"
@@ -1744,6 +1756,10 @@
   "en": "Full stand in front of the open-air stage in the Citadel of Diest",
   "fr": "Tribune comble devant la scène en plein air de la Citadelle de Diest"
  },
+ "9f2fbb656f14332c": {
+  "en": "Stay nearby",
+  "fr": "Loger à proximité"
+ },
  "9f8f3e5fcd08ed68": {
   "en": "Festival",
   "fr": "Festival"
@@ -2008,6 +2024,10 @@
  "b5a73e09edf81ed1": {
   "en": "Videos",
   "fr": "Vidéos"
+ },
+ "b5b6fd7dc98d72e9": {
+  "en": "See the rooms",
+  "fr": "Voir les chambres"
  },
  "b5f665f1843b6b3a": {
   "en": "Discover the creation →",
@@ -2808,25 +2828,5 @@
  "ff05f3976aa42eb4": {
   "en": "Sara Salvérius, Laura Cortese, Andries Boone, Naragonia, Griff Trio, Rénélius Ensemble, Myrddin, Wouter Vandenabeele, Airboxes, Bamako Express, WÖR, Kongero, Shalan Alhamwy and many others.",
   "fr": "Sara Salvérius, Laura Cortese, Andries Boone, Naragonia, Griff Trio, Rénélius Ensemble, Myrddin, Wouter Vandenabeele, Airboxes, Bamako Express, WÖR, Kongero, Shalan Alhamwy et bien d’autres."
- },
- "9f2fbb656f14332c": {
-  "en": "Stay nearby",
-  "fr": "Loger à proximité"
- },
- "0906fd783a44ea9b": {
-  "en": "In the woods of Langdorp, close to Aarschot. Our partner, where musicians in residence also stay. Make it a musical weekend.",
-  "fr": "Dans les bois de Langdorp, tout près d’Aarschot. Notre partenaire, où logent aussi les musiciens en résidence. Faites-en un week-end musical."
- },
- "b5b6fd7dc98d72e9": {
-  "en": "See the rooms",
-  "fr": "Voir les chambres"
- },
- "0927360a7c08eeae": {
-  "en": "Our regular partner for overnight stays, in the woods of Langdorp close to Aarschot. Musicians in residence stay there, like Laura and Bert in 2022, and concertgoers make it a musical weekend.",
-  "fr": "Notre partenaire attitré pour l’hébergement, dans les bois de Langdorp tout près d’Aarschot. Les musiciens en résidence y logent, comme Laura et Bert en 2022, et le public en fait un week-end musical."
- },
- "60828bab4e0868b9": {
-  "en": "Visit the De Meren website",
-  "fr": "Vers le site de De Meren"
  }
 }
