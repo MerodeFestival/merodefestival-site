@@ -152,6 +152,26 @@ function blokkenHtml(bl) {
   return lijst ? h + "</ul>" : h;
 }
 
+// Logeren in de buurt: B&B De Meren (Langdorp) bij concerten van Merodefestival binnen 15 km.
+// Coördinaten per dorp (OpenStreetMap); een dorp dat hier niet staat, krijgt geen blokje.
+const DE_MEREN = [50.9935, 4.8697];
+const DORPEN = {
+  Langdorp: [50.9935, 4.8697], Engsbergen: [51.0298, 5.0445], Tongerlo: [51.1131, 4.9155], Eindhout: [51.1050, 5.0031],
+  Testelt: [51.0092, 4.9516], Westerlo: [51.0867, 4.9169], Averbode: [51.0300, 4.9797], Webbekom: [50.9735, 5.0711],
+  Zelem: [50.9789, 5.1027], Ramsel: [51.0325, 4.8336], Blauberg: [51.0439, 4.9293], Diest: [50.9844, 5.0504],
+  Herselt: [51.0516, 4.8826], Aarschot: [50.9850, 4.8366], Scherpenheuvel: [50.9800, 4.9786], Zichem: [51.0010, 4.9857],
+  Holsbeek: [50.9216, 4.7571], Nieuwrode: [50.9494, 4.8330], "Kortrijk-Dutsel": [50.9185, 4.7989], Heverlee: [50.8646, 4.6938],
+};
+const kmTussen = ([a, b], [c, d]) => {
+  const r = x => x * Math.PI / 180;
+  const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+const dichtBijDeMeren = e => {
+  const dorp = Object.keys(DORPEN).find(k => new RegExp(`\\b${k}\\b`, "i").test(`${e.village || ""} ${e.adres || ""}`));
+  return !!dorp && kmTussen(DE_MEREN, DORPEN[dorp]) <= 15;
+};
+
 function pagina(e, overige) {
   const datumregel = `${cap(langeDatum(e.start))}${e.end ? ` ${T("algemeen.tot", "tot")} ${langeDatum(e.end)}` : ""}${e.time ? ` · ${e.time}` : ""}`;
   const beeldLokaal = pad("../", e.foto || S.artwork);
@@ -308,7 +328,7 @@ function pagina(e, overige) {
         </dl>
         <div class="acties" id="acties-2">${ticketOnder}</div>
         <p class="ics"><a href="${e.slug}.ics" download>${T("concert.ics", "Zet in je agenda")}</a></p>
-        ${!reeks || reeks === "Holsbeek Sessies" ? `<div class="logeren">
+        ${!reeks && dichtBijDeMeren(e) ? `<div class="logeren">
           <h2 class="label">${T("concert.logeren-kop", "Logeren in de buurt")}</h2>
           <a class="logeren-kaart" href="https://www.demeren.com/" target="_blank" rel="noopener">
             <img src="https://beeld.merodefestival.be/partners/t/de-meren.webp" alt="" width="257" height="300" loading="lazy">
