@@ -6,7 +6,9 @@
     "place": "Sint-Luciakerk",
     "artist": "Amber Haddad Trio en Simon Leleux & Manuel Hermia",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -46,7 +48,9 @@
     "place": "Kapel Onze-Lieve-Vrouw-ten-Eik",
     "artist": "Lydie Thonnard",
     "kind": "Kapelconcert, Klanken in de Kapel",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "Klanken in de Kapel",
     "price": "€ 6",
     "tickets": "https://klanken-in-de-kapel.eventsquare.store/nl/a3kiljicc7ja/5zievdnnle4h/cart",
@@ -93,7 +97,9 @@
     "place": "Sint-Bavokapel",
     "artist": "Stijn Kuppens",
     "kind": "Kapelconcert, Klanken in de Kapel",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "Klanken in de Kapel",
     "price": "€ 6",
     "tickets": "https://pierrot.io/wesp-vzw/klanken-in-de-kapel",
@@ -171,7 +177,9 @@
     "place": "Sint-Pieterskerk",
     "artist": "Gwen Cresens & Philippe Thuriot",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -334,7 +342,9 @@
     "place": "Sint-Pieterskerk",
     "artist": "Sam Grassie, Dylan Fowler & Haroun Iqbal",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -396,7 +406,9 @@
     "place": "De Zoerla",
     "artist": "Griff Trio: Echo + En waar de ster bleef stille staan",
     "kind": "Docuconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 16",
     "tickets": "https://pierrot.io/wesp-vzw/echo-en-waar-de-ster-bleef-stille-staan",
@@ -501,7 +513,9 @@
     "place": "Abdij van Averbode",
     "artist": "En waar de ster bleef stille staan",
     "kind": "Kerstvertelling",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 12",
     "tickets": "https://pierrot.io/wesp-vzw/eldr",
@@ -730,7 +744,9 @@
     "place": "Sint-Luciakerk",
     "artist": "Aram: Shahab Azinmehr, Derya Türkan & Robbe Kieckens",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -861,7 +877,7 @@
     "start": "2027-01-28",
     "time": "20.15 uur",
     "village": "Sint-Truiden",
-    "place": "Academiezaal ",
+    "place": "Academiezaal",
     "artist": "The Weaving",
     "kind": "Concert, Limburg Sessies",
     "sites": [
@@ -904,7 +920,9 @@
     "place": "Sint-Pieterskerk",
     "artist": "The Weaving",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -987,7 +1005,9 @@
     "place": "Sint-Pieterskerk",
     "artist": "La Mal Coiffée",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1120,7 +1140,9 @@
     "place": "O.L.V. Onbevlekt Ontvangen-kerk",
     "artist": "Laura Cortese’s Acoustic Evening IV, met Eliza Carthy, Jake Blount & Sarah Kate Morgan",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1239,7 +1261,9 @@
     "place": "Sint-Pieterskerk",
     "artist": "Livia Giaffreda & Nino Conte, Katerina Douka & Stamatis Pasopoulos",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1338,7 +1362,9 @@
     "place": "O.L.V. Onbevlekt Ontvangen-kerk",
     "artist": "Sara Salvérius & blazerskwartet: Adem",
     "kind": "Merodefestival kerkconcert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1356,7 +1382,7 @@
       },
       {
         "type": "p",
-        "html": "Sara ontwikkelde haar virtuoze en fijngevoelige spel tijdens haar studie klassieke accordeon bij Philippe Thuriot aan het Conservatorium van Gent. Sinds het verlies van haar zus, die uit het leven stapte, focust ze op eigen composities. Dat deed ze aanvankelijk solo, met debuutalbum <em>Trapped In Sight</em> (2018) en opvolger <em>Equinox</em> (2020), en daarna steeds vaker in wisselende bezettingen. Met <em>Pendulum</em> (2023) verenigde ze strijkensemble Sun*Sun*Sun rond instrumenten die Pieter Goossens bouwde uit eenzelfde stuk hout, en met <em>Verhalen zonder woorden</em> (2024) verklankte ze in duo met klarinettist Jean-Philippe Poncin flarden uit de levens van mensen in een woonzorgcentrum. De euthanasie van haar grootvader was de aanleiding voor haar nieuwe project <em>Adem</em> (verwacht 2027), waarmee ze vier blazers van verschillende achtergronden samenbrengt."
+        "html": "Sara ontwikkelde haar virtuoze en fijngevoelige spel tijdens haar studie klassieke accordeon bij Philippe Thuriot aan het Conservatorium van Gent. Sinds het verlies van haar zus, die uit het leven stapte, focust ze op eigen composities. Dat deed ze aanvankelijk solo, met debuutalbum <em>Trapped In Sight</em> (2018) en opvolger <em>Equinox</em> (2020), en daarna steeds vaker in wisselende bezettingen. Met <em>Pendulum</em> (2023) verenigde ze strijkensemble Sun&#42;Sun&#42;Sun rond instrumenten die Pieter Goossens bouwde uit eenzelfde stuk hout, en met <em>Verhalen zonder woorden</em> (2024) verklankte ze in duo met klarinettist Jean-Philippe Poncin flarden uit de levens van mensen in een woonzorgcentrum. De euthanasie van haar grootvader was de aanleiding voor haar nieuwe project <em>Adem</em> (verwacht 2027), waarmee ze vier blazers van verschillende achtergronden samenbrengt."
       },
       {
         "type": "p",

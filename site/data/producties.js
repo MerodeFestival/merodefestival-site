@@ -728,23 +728,23 @@ window.PRODUCTIES = [
       },
       {
         "type": "p",
-        "html": "<strong>01 · Gerhagen, Tessenderlo-Ham: natuur, leven en geboorte.</strong> Een officieel stiltegebied langs de Zwarte Beek. "
+        "html": "<strong>01 · Gerhagen, Tessenderlo-Ham: natuur, leven en geboorte.</strong> Een officieel stiltegebied langs de Zwarte Beek."
       },
       {
         "type": "p",
-        "html": "<strong>02 · Sint-Jan-Berchmanshuis, Diest: jeugd, leren, verdwalen en terugvinden.</strong> Het geboortehuis van Jan Berchmans, patroon van de studerende jeugd. "
+        "html": "<strong>02 · Sint-Jan-Berchmanshuis, Diest: jeugd, leren, verdwalen en terugvinden.</strong> Het geboortehuis van Jan Berchmans, patroon van de studerende jeugd."
       },
       {
         "type": "p",
-        "html": "<strong>03 · Sint-Bavokapel, Trichelhoek (Laakdal): ziekte en zorg.</strong> Een kapel waar ouders eeuwenlang kwamen bidden voor hun zieke kinderen. "
+        "html": "<strong>03 · Sint-Bavokapel, Trichelhoek (Laakdal): ziekte en zorg.</strong> Een kapel waar ouders eeuwenlang kwamen bidden voor hun zieke kinderen."
       },
       {
         "type": "p",
-        "html": "<strong>04 · Sint-Dimpnakapel, Zammel (Geel): geestelijke gezondheid.</strong> Een stille wegkapel in de streek van de gezinsverpleging. "
+        "html": "<strong>04 · Sint-Dimpnakapel, Zammel (Geel): geestelijke gezondheid.</strong> Een stille wegkapel in de streek van de gezinsverpleging."
       },
       {
         "type": "p",
-        "html": "<strong>05 · Oude Dekenij, Westerlo: oud en wijs, rechtvaardigheid.</strong> Het voormalige vredegerecht, de rechtbank van de gewone mensen. "
+        "html": "<strong>05 · Oude Dekenij, Westerlo: oud en wijs, rechtvaardigheid.</strong> Het voormalige vredegerecht, de rechtbank van de gewone mensen."
       },
       {
         "type": "p",
@@ -812,7 +812,7 @@ window.PRODUCTIES = [
       },
       {
         "type": "p",
-        "html": "<strong>Planning:</strong> realisatie in 2027 "
+        "html": "<strong>Planning:</strong> realisatie in 2027"
       }
     ],
     "foto": "data/foto/40377c21f8db81ef9548e46279d11b72.webp",

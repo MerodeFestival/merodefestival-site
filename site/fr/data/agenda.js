@@ -6,7 +6,9 @@ window.AGENDA = [
     "place": "Sint-Luciakerk",
     "artist": "Amber Haddad Trio en Simon Leleux & Manuel Hermia",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -47,7 +49,9 @@ window.AGENDA = [
     "place": "Kapel Onze-Lieve-Vrouw-ten-Eik",
     "artist": "Lydie Thonnard",
     "kind": "Concert en chapelle, Klanken in de Kapel",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "Klanken in de Kapel",
     "price": "€ 6",
     "tickets": "https://klanken-in-de-kapel.eventsquare.store/nl/a3kiljicc7ja/5zievdnnle4h/cart",
@@ -95,7 +99,9 @@ window.AGENDA = [
     "place": "Sint-Bavokapel",
     "artist": "Stijn Kuppens",
     "kind": "Concert en chapelle, Klanken in de Kapel",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "Klanken in de Kapel",
     "price": "€ 6",
     "tickets": "https://pierrot.io/wesp-vzw/klanken-in-de-kapel",
@@ -175,7 +181,9 @@ window.AGENDA = [
     "place": "Sint-Pieterskerk",
     "artist": "Gwen Cresens & Philippe Thuriot",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -342,7 +350,9 @@ window.AGENDA = [
     "place": "Sint-Pieterskerk",
     "artist": "Sam Grassie, Dylan Fowler & Haroun Iqbal",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -405,7 +415,9 @@ window.AGENDA = [
     "place": "De Zoerla",
     "artist": "Griff Trio: Echo + En waar de ster bleef stille staan",
     "kind": "Docu-concert",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 16",
     "tickets": "https://pierrot.io/wesp-vzw/echo-en-waar-de-ster-bleef-stille-staan",
@@ -511,7 +523,9 @@ window.AGENDA = [
     "place": "Abdij van Averbode",
     "artist": "En waar de ster bleef stille staan",
     "kind": "Conte de Noël",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 12",
     "tickets": "https://pierrot.io/wesp-vzw/eldr",
@@ -745,7 +759,9 @@ window.AGENDA = [
     "place": "Sint-Luciakerk",
     "artist": "Aram: Shahab Azinmehr, Derya Türkan & Robbe Kieckens",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -878,9 +894,9 @@ window.AGENDA = [
   },
   {
     "start": "2027-01-28",
-    "time": "20.15 uur",
+    "time": "20 h",
     "village": "Sint-Truiden",
-    "place": "Academiezaal ",
+    "place": "Academiezaal",
     "artist": "The Weaving",
     "kind": "Concert, Limburg Sessies",
     "sites": [
@@ -924,7 +940,9 @@ window.AGENDA = [
     "place": "Sint-Pieterskerk",
     "artist": "The Weaving",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1009,7 +1027,9 @@ window.AGENDA = [
     "place": "Sint-Pieterskerk",
     "artist": "La Mal Coiffée",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1047,7 +1067,7 @@ window.AGENDA = [
   },
   {
     "start": "2027-03-03",
-    "time": "20.15 uur",
+    "time": "20 h",
     "village": "Sint-Truiden",
     "place": "Academiezaal",
     "artist": "Troissoeur",
@@ -1146,7 +1166,9 @@ window.AGENDA = [
     "place": "O.L.V. Onbevlekt Ontvangen-kerk",
     "artist": "Laura Cortese’s Acoustic Evening IV, met Eliza Carthy, Jake Blount & Sarah Kate Morgan",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1267,7 +1289,9 @@ window.AGENDA = [
     "place": "Sint-Pieterskerk",
     "artist": "Livia Giaffreda & Nino Conte, Katerina Douka & Stamatis Pasopoulos",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",
@@ -1369,7 +1393,9 @@ window.AGENDA = [
     "place": "O.L.V. Onbevlekt Ontvangen-kerk",
     "artist": "Sara Salvérius & blazerskwartet: Adem",
     "kind": "Concert d’église du Merodefestival",
-    "sites": [],
+    "sites": [
+      "Merodefestival"
+    ],
     "reeks": "",
     "price": "€ 22",
     "tickets": "https://pierrot.io/wesp-vzw/kerkconcerten-2026-2027",

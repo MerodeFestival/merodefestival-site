@@ -7,7 +7,7 @@ DTSTAMP:20270128T000000Z
 DTSTART;TZID=Europe/Brussels:20270128T201500
 DURATION:PT2H
 SUMMARY:The Weaving
-LOCATION:Academiezaal \, Sint-Truiden
+LOCATION:Academiezaal\, Sint-Truiden
 URL:https://www.merodefestival.be/concert/the-weaving-2027-01-28
 END:VEVENT
 END:VCALENDAR
