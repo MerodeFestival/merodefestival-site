@@ -894,7 +894,7 @@ window.AGENDA = [
   },
   {
     "start": "2027-01-28",
-    "time": "20 h",
+    "time": "20 h 15",
     "village": "Sint-Truiden",
     "place": "Academiezaal",
     "artist": "The Weaving",
@@ -1067,7 +1067,7 @@ window.AGENDA = [
   },
   {
     "start": "2027-03-03",
-    "time": "20 h",
+    "time": "20 h 15",
     "village": "Sint-Truiden",
     "place": "Academiezaal",
     "artist": "Troissoeur",
