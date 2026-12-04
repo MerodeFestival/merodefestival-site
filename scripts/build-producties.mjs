@@ -269,7 +269,13 @@ export async function bouwProducties({ ROOT, SITE, S, esc, kopEd, voetEd }) {
     T("samen.beschrijving", "Samenwerken met WESP, het huis achter Merodefestival: voor muzikanten, voor festivals en cultuurcentra, en voor gemeenten, kerkfabrieken en erfgoedsites."),
     hero(T("samen.label", "Met WESP"), samenTitel, T("samen.intro", "Muzikant, programmator of gemeente? Kies je deur. Achter elke deur lees je wat we samen kunnen doen en met wie je contact opneemt."), "home-ovatie") +
     sectie(`<ul class="kaarten sw-deuren">${DEUREN.map(d => kaart({ titel: d.titel, tekst: d.tekst, foto: d.foto, positie: d.positie, alt: d.alt }, T("samen.verder", "Verder →"), d.naam)).join("")}</ul>
-      ${opdrachtgevers ? `<p class="rs-noot sw-ref"><strong>${esc(T("wesp.opdrachtgevers.kop", "Wij werken onder meer samen met:"))}</strong> ${opdrachtgevers}.</p>` : ""}`));
+      ${opdrachtgevers ? `<p class="rs-noot sw-ref"><strong>${esc(T("wesp.opdrachtgevers.kop", "Wij werken onder meer samen met:"))}</strong> ${opdrachtgevers}.</p>` : ""}
+      <section class="rs-blok sw-logeren" id="logeren"><h2>${esc(T("samen.logeren.titel", "Logeren in de buurt"))}</h2>
+        <a class="sw-logeren-kaart" href="https://www.demeren.com/" target="_blank" rel="noopener">
+          <img src="https://beeld.merodefestival.be/partners/t/de-meren.webp" alt="B&amp;B De Meren" width="257" height="300" loading="lazy">
+          <span><strong>B&amp;B De Meren, Langdorp</strong>${esc(T("samen.logeren.tekst", "Onze vaste partner voor overnachtingen, in de bossen van Langdorp vlak bij Aarschot. Muzikanten op residentie verblijven er, zoals Laura en Bert in 2022, en concertbezoekers maken er een muzikaal weekend van."))}<span class="sw-logeren-link">${esc(T("samen.logeren.link", "Naar de website van De Meren"))} ↗</span></span>
+        </a>
+      </section>`));
 
   // Kleine navigatie tussen de drie deuren, bovenaan elke doelgroeppagina
   const deurNav = huidig => `<nav class="kl-nav sw-nav" aria-label="${esc(samenTitel)}"><a href="samenwerken.html">${esc(samenTitel)}</a>${DEUREN.map(d => `<a href="${d.naam}"${d.naam === huidig ? ' aria-current="page" class="actief"' : ""}>${esc(d.titel)}</a>`).join("")}</nav>`;

@@ -308,6 +308,13 @@ function pagina(e, overige) {
         </dl>
         <div class="acties" id="acties-2">${ticketOnder}</div>
         <p class="ics"><a href="${e.slug}.ics" download>${T("concert.ics", "Zet in je agenda")}</a></p>
+        ${!reeks || reeks === "Holsbeek Sessies" ? `<div class="logeren">
+          <h2 class="label">${T("concert.logeren-kop", "Logeren in de buurt")}</h2>
+          <a class="logeren-kaart" href="https://www.demeren.com/" target="_blank" rel="noopener">
+            <img src="https://beeld.merodefestival.be/partners/t/de-meren.webp" alt="" width="257" height="300" loading="lazy">
+            <span><strong>B&amp;B De Meren</strong>${T("concert.logeren-tekst", "In de bossen van Langdorp, vlak bij Aarschot. Onze partner, waar ook muzikanten op residentie verblijven. Maak er een muzikaal weekend van.")}<span class="logeren-link">${T("concert.logeren-link", "Bekijk de kamers")} ↗</span></span>
+          </a>
+        </div>` : ""}
       </aside>
     </div>
   </section>

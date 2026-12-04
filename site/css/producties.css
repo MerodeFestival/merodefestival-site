@@ -120,3 +120,9 @@
 .rs-blok .fotoband+.rs-quote{margin-top:0}
 .rs-jaar+.rs-quote,.rs-blok>.rs-quote:last-child{margin:1rem 0 0}
 @media (max-width:700px){.rs-quotes{grid-template-columns:1fr}}
+.sw-logeren{margin-top:3rem}
+.sw-logeren-kaart{display:flex;gap:1.5rem;align-items:center;max-width:44rem;text-decoration:none;color:inherit;padding:1.25rem;border:1px solid var(--s-papier-lijn);border-radius:3px}
+.sw-logeren-kaart img{flex:0 0 100px;width:100px;height:auto;background:#fff;padding:8px;border-radius:3px;box-sizing:border-box}
+.sw-logeren-kaart strong{display:block;margin-bottom:.3rem;font-size:1.1rem}
+.sw-logeren-link{display:block;margin-top:.5rem;font-family:var(--label);text-decoration:underline}
+@media (max-width:600px){.sw-logeren-kaart{flex-direction:column;align-items:flex-start}}
