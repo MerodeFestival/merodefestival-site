@@ -426,7 +426,7 @@ window.AGENDA = [
     "sub": "Double concert : trois générations de folk et un conte de Noël",
     "origin": "",
     "text": "Un double concert. Echo réunit trois générations de folk : des pionniers du renouveau folk belge, le Griff Trio parti à leur rencontre, et des musiciens d'une vingtaine d'années de la scène folk actuelle. Documentaire et musique live se fondent l'un dans l'autre. Ensuite, Reineke Van Hooreweghe et Toon Van Mierlo présentent avec un orchestre de 15 musiciens leur conte musical d'après Felix Timmermans.",
-    "adres": "",
+    "adres": "Gevaertlaan 1, 2260 Zoerle-Parwijs (Westerlo)",
     "duur": "",
     "lang": [
       {
@@ -534,7 +534,7 @@ window.AGENDA = [
     "sub": "Un conte de Noël d'après Felix Timmermans",
     "origin": "",
     "text": "Un récit de Felix Timmermans, raconté par Reineke Van Hooreweghe, avec un orchestre de 15 musiciens sous la direction de Toon Van Mierlo. Trois vagabonds déguisés en Rois mages vont de porte en porte à travers le paysage hivernal de la Campine : un conte musical sur la pauvreté, la culpabilité et la grâce, sobre et acoustique.",
-    "adres": "",
+    "adres": "Abdijstraat 1, 3271 Averbode (Scherpenheuvel-Zichem)",
     "duur": "",
     "lang": [
       {
@@ -668,7 +668,7 @@ window.AGENDA = [
     "sub": "Un conte de Noël d'après Felix Timmermans",
     "origin": "",
     "text": "Un récit de Felix Timmermans, raconté par Reineke Van Hooreweghe, avec un orchestre de 15 musiciens sous la direction de Toon Van Mierlo. Trois vagabonds déguisés en Rois mages vont de porte en porte à travers le paysage hivernal de la Campine : un conte musical sur la pauvreté, la culpabilité et la grâce, sobre et acoustique.",
-    "adres": "",
+    "adres": "Molenstraat 4, Zelem",
     "duur": "",
     "lang": [
       {
@@ -992,7 +992,7 @@ window.AGENDA = [
     "sub": "Tempête de voix du sud de la France",
     "origin": "fr",
     "text": "La Mal Coiffée est un quatuor vocal du sud de la France qui se consacre à la polyphonie occitane. Le groupe associe chant polyphonique et percussions et travaille sur des textes issus de la tradition régionale. Son répertoire relie sources historiques et créations nouvelles. Sur scène, l'accent est mis sur le rythme, la langue et le chant collectif.",
-    "adres": "",
+    "adres": "Herkenrodeabdij 4, 3511 Hasselt",
     "duur": "",
     "lang": [
       {
@@ -1253,7 +1253,7 @@ window.AGENDA = [
     "sub": "De l’Italie à la Grèce",
     "origin": "ita-gr",
     "text": "Livia Giaffreda est chanteuse et percussionniste, tournée vers les traditions italiennes et méditerranéennes, accompagnée à l'accordéon. Katerina Douka & Stamatis Pasopoulos présentent un programme de répertoire grec pour voix et accordéon, centré sur le rebetiko : la musique populaire urbaine née dans les ports de la péninsule grecque.",
-    "adres": "",
+    "adres": "Herkenrodeabdij 4, 3511 Hasselt",
     "duur": "",
     "lang": [
       {

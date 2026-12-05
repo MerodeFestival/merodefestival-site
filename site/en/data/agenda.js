@@ -426,7 +426,7 @@ window.AGENDA = [
     "sub": "Double concert: three generations of folk and a Christmas tale",
     "origin": "",
     "text": "A double concert. Echo brings together three generations of folk: pioneers of the Belgian folk revival, Griff Trio who sought them out, and twenty-somethings from today's folk scene. Documentary and live music flow into each other. Afterwards, Reineke Van Hooreweghe and Toon Van Mierlo and a 15-piece orchestra present their musical tale based on Felix Timmermans.",
-    "adres": "",
+    "adres": "Gevaertlaan 1, 2260 Zoerle-Parwijs (Westerlo)",
     "duur": "",
     "lang": [
       {
@@ -534,7 +534,7 @@ window.AGENDA = [
     "sub": "A Christmas tale after Felix Timmermans",
     "origin": "",
     "text": "A story by Felix Timmermans, told by Reineke Van Hooreweghe, with a 15-piece orchestra conducted by Toon Van Mierlo. Three tramps dressed as the Three Kings go from door to door through the wintry Kempen landscape: a musical tale of poverty, guilt and grace, simple and acoustic.",
-    "adres": "",
+    "adres": "Abdijstraat 1, 3271 Averbode (Scherpenheuvel-Zichem)",
     "duur": "",
     "lang": [
       {
@@ -668,7 +668,7 @@ window.AGENDA = [
     "sub": "A Christmas tale after Felix Timmermans",
     "origin": "",
     "text": "A story by Felix Timmermans, told by Reineke Van Hooreweghe, with a 15-piece orchestra conducted by Toon Van Mierlo. Three tramps dressed as the Three Kings go from door to door through the wintry Kempen landscape: a musical tale of poverty, guilt and grace, simple and acoustic.",
-    "adres": "",
+    "adres": "Molenstraat 4, Zelem",
     "duur": "",
     "lang": [
       {
@@ -992,7 +992,7 @@ window.AGENDA = [
     "sub": "A storm of voices from the south of France",
     "origin": "fr",
     "text": "La Mal Coiffée is a vocal quartet from the South of France devoted to Occitan polyphony. The group combines part-singing with percussion and works with texts from the regional tradition. Their repertoire links historical sources with new compositions. Live, the emphasis is on rhythm, language and collective singing.",
-    "adres": "",
+    "adres": "Herkenrodeabdij 4, 3511 Hasselt",
     "duur": "",
     "lang": [
       {
@@ -1253,7 +1253,7 @@ window.AGENDA = [
     "sub": "From Italy to Greece",
     "origin": "ita-gr",
     "text": "Livia Giaffreda is a singer and percussionist focusing on Italian and Mediterranean traditions, accompanied on accordion. Katerina Douka & Stamatis Pasopoulos present a programme of Greek repertoire for voice and accordion, centred on rebetiko: the urban folk music that emerged in the ports of the Greek peninsula.",
-    "adres": "",
+    "adres": "Herkenrodeabdij 4, 3511 Hasselt",
     "duur": "",
     "lang": [
       {
