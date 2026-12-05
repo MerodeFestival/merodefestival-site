@@ -438,10 +438,11 @@
         <h2 id="nieuws-titel">Never miss a concert</h2>
         <p>New concerts and the festival programme in your inbox.</p>
       </div>
-      <form class="nieuws-form" action="https://merodefestival.us8.list-manage.com/subscribe/post?u=292038d88ca5b6efb3f5cb809&amp;id=40a5a2dec9" method="post" target="_blank" data-ok="Almost done: please confirm your subscription via the email we have just sent you." data-al="You are already on our list." data-fout="That didn’t work. Please try again later or email info@merodefestival.be.">
+      <form class="nieuws-form" action="https://wesp-data.smetsjochen.workers.dev/nb/inschrijven" method="post" data-ok="Almost done: please confirm your subscription via the email we have just sent you." data-al="You are already on our list." data-fout="That didn’t work. Please try again later or email info@merodefestival.be.">
         <label class="sr" for="nieuws-email">Email address</label>
-        <input id="nieuws-email" type="email" name="EMAIL" placeholder="Email address" autocomplete="email" required="">
-        <div class="nieuws-honing" aria-hidden="true"><input type="text" name="b_292038d88ca5b6efb3f5cb809_40a5a2dec9" tabindex="-1" value="" autocomplete="off"></div>
+        <input id="nieuws-email" type="email" name="email" placeholder="Email address" autocomplete="email" required="">
+        <input type="hidden" name="lijst" value="1"><input type="hidden" name="bron" value="merodefestival.be">
+        <div class="nieuws-honing" aria-hidden="true"><input type="text" name="website" tabindex="-1" value="" autocomplete="off"></div>
         <button class="btn nieuws-knop" type="submit">Sign up</button>
         <p class="nieuws-melding" role="status" aria-live="polite"></p>
       </form>
@@ -675,7 +676,7 @@ if (fest) {
   if (fest.slug) document.getElementById("fest-link").href = `concert/${fest.slug}.html`;
 }
 
-// ---------- nieuwsbrief: inschrijven zonder de site te verlaten (Mailchimp via post-json); zonder JavaScript opent het gewone formulier ----------
+// ---------- nieuwsbrief: inschrijven zonder de site te verlaten (eigen systeem in WESP-data, dubbele opt-in); zonder JavaScript opent de gewone bevestigingspagina ----------
 (function () {
   const form = document.querySelector(".nieuws-form");
   if (!form) return;
@@ -683,17 +684,11 @@ if (fest) {
   form.addEventListener("submit", ev => {
     if (!form.reportValidity()) return;
     ev.preventDefault();
-    const cb = "mc_" + Date.now();
-    const url = form.action.replace("/subscribe/post", "/subscribe/post-json") + "&c=" + cb + "&" + new URLSearchParams(new FormData(form)).toString();
-    const s = document.createElement("script");
-    const klaar = (ok, tekst) => { knop.disabled = false; melding.textContent = tekst; melding.classList.toggle("fout", !ok); if (ok) form.reset(); delete window[cb]; s.remove(); };
-    window[cb] = r => {
-      const ok = r && r.result === "success", msg = String(r && r.msg || "");
-      klaar(ok, ok ? form.dataset.ok : /already subscribed|already a list member/i.test(msg) ? form.dataset.al : form.dataset.fout);
-    };
+    const klaar = (ok, tekst) => { knop.disabled = false; melding.textContent = tekst; melding.classList.toggle("fout", !ok); if (ok) form.reset(); };
     knop.disabled = true; melding.textContent = "…"; melding.classList.remove("fout");
-    s.src = url; s.onerror = () => klaar(false, form.dataset.fout);
-    document.head.appendChild(s);
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(r => r.json()).then(r => klaar(!!r.ok, r.ok ? form.dataset.ok : form.dataset.fout))
+      .catch(() => klaar(false, form.dataset.fout));
   });
 })();
 

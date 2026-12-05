@@ -167,6 +167,11 @@
   }
   // Wachtlijst bij een volzet concert: mailadres + aantal naar de cijfersite (geen andere gegevens)
   var wl = document.getElementById("wachtlijst");
+  // Vinkje nieuwsbrief: inschrijven in de eigen nieuwsbrief (WESP-data, lijst 1); die stuurt zelf een bevestigingsmail (dubbele opt-in)
+  var nieuwsbrief = function (mail) {
+    var f = new FormData(); f.append("lijst", "1"); f.append("email", mail); f.append("bron", "wachtlijst " + wl.getAttribute("data-k"));
+    fetch("https://wesp-data.smetsjochen.workers.dev/nb/inschrijven", { method: "POST", body: f, headers: { Accept: "application/json" } }).catch(function () {});
+  };
   if (wl) wl.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var mel = wl.querySelector(".wl-melding"), knop = wl.querySelector("button"), mail = wl.querySelector("#wl-mail").value.trim();
@@ -176,7 +181,7 @@
     fetch("https://cijfers.merodefestival.be/api/wachtlijst", { method: "POST", headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ k: wl.getAttribute("data-k"), m: mail, a: Number(wl.querySelector("#wl-aantal").value), nb: wl.querySelector("#wl-nb").checked, website: wl.querySelector(".wl-hp").value }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (d.ok) { wl.querySelector(".wl-rij").hidden = true; wl.querySelector(".wl-nb").hidden = true; mel.textContent = tekst(".wl-ok"); } else { mel.textContent = tekst(d.fout === "mail" ? ".wl-foutmail" : ".wl-fout"); knop.disabled = false; } })
+      .then(function (d) { if (d.ok && wl.querySelector("#wl-nb").checked) nieuwsbrief(mail); if (d.ok) { wl.querySelector(".wl-rij").hidden = true; wl.querySelector(".wl-nb").hidden = true; mel.textContent = tekst(".wl-ok"); } else { mel.textContent = tekst(d.fout === "mail" ? ".wl-foutmail" : ".wl-fout"); knop.disabled = false; } })
       .catch(function () { mel.textContent = tekst(".wl-fout"); knop.disabled = false; });
   });
   // Video's laden pas bij een klik (sneller, en geen YouTube-cookies vooraf).
