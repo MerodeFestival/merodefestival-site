@@ -1,8 +1,8 @@
 // Tekst van de privacyverklaring. Basis: het document “Privacystatement uitgebreid” (versie 16/11/2020) van WESP vzw,
 // met kleine tekstuele rechtzettingen, een nieuw onderdeel over deze website en de naam van de huidige toezichthouder.
 
-export const PRIVACY_VERSIE = "11 november 2026";
-export const PRIVACY_VORIGE = "25 oktober 2026";
+export const PRIVACY_VERSIE = "5 december 2026";
+export const PRIVACY_VORIGE = "11 november 2026";
 
 // statistiek: { cf, pl, fb } uit afwerking.mjs
 export function privacyHtml({ statistiek, esc }) {
@@ -57,7 +57,7 @@ ${statistiek.fb ? `<p><strong>Cookies en Meta-pixel.</strong> Deze website gebru
 <p><strong>Lettertypes.</strong> De lettertypes staan op onze eigen server. Er wordt geen verbinding met Google gemaakt om ze te laden.</p>
 ${stats}
 <p><strong>Spelers en video’s van andere diensten.</strong> Op sommige pagina’s staan spelers van Spotify, SoundCloud, YouTube en Vimeo. Die worden pas geladen nadat u op de knop klikt. Pas dan maakt uw browser verbinding met die dienst, die uw IP-adres kan zien en eigen cookies kan plaatsen. Voor die verwerking geldt het privacybeleid van die dienst. De voorbeeldafbeeldingen bij video’s staan op onze eigen server.</p>
-<p><strong>Nieuwsbrief.</strong> Schrijft u zich via het formulier op onze website in op de nieuwsbrief, dan wordt uw e-mailadres rechtstreeks doorgegeven aan onze nieuwsbriefdienst (Mailchimp), die u eerst een bevestigingsmail stuurt. Uw inschrijving is pas definitief nadat u die bevestigt, en u kunt zich via elke nieuwsbrief weer uitschrijven.</p>
+<p><strong>Nieuwsbrief.</strong> Schrijft u zich via het formulier op onze website in op de nieuwsbrief, dan bewaren we uw e-mailadres in onze eigen adressenlijst (in de Europese Unie) en sturen we u eerst een bevestigingsmail. Uw inschrijving is pas definitief nadat u die bevestigt, en u kunt zich via elke nieuwsbrief met één klik weer uitschrijven. De nieuwsbrief zelf versturen we via Lettermint, een Europese maildienst die uw adres alleen gebruikt om de mail af te leveren.</p>
 <p><strong>Links naar andere websites.</strong> Via onze website komt u ook op andere websites, zoals het ticketplatform, de nieuwsbriefdienst, formulieren en de websites van onze partners. Voor wat daar met uw gegevens gebeurt, zijn zij zelf verantwoordelijk.</p>
 
 <h2 id="bewaartermijn">Bewaartermijn</h2>
